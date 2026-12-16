@@ -1,14 +1,23 @@
 # SPDX-FileCopyrightText: Copyright 2026 Lemon-Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-name: Android build
+name: KSWITCH Android Preview
 
 # Verifies the Android-only trim actually configures & compiles.
 # This exists because the dev sandbox that trims this repo has no
 # Android SDK/NDK/device available to test against locally.
 
 on:
+  push:
+    branches: ["kswitch/development"]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kswitch-android-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   NDK_VERSION: "28.2.13676358"
@@ -20,6 +29,17 @@ jobs:
     timeout-minutes: 90
 
     steps:
+      - name: Require permanent signing credentials
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_CERT_SHA256: ${{ secrets.ANDROID_CERT_SHA256 }}
+        run: |
+          if [[ -z "$ANDROID_KEYSTORE_B64" || -z "$ANDROID_KEY_ALIAS" || -z "$ANDROID_KEYSTORE_PASS" || -z "$ANDROID_CERT_SHA256" ]]; then
+            echo "::error::Configure the four KSWITCH signing secrets before building."
+            exit 1
+          fi
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -76,33 +96,49 @@ jobs:
           yes | "$SDK_MANAGER" --licenses > /dev/null
           "$SDK_MANAGER" \
             "platforms;android-36" \
+            "build-tools;36.0.0" \
             "ndk;${NDK_VERSION}" \
             "cmake;${CMAKE_VERSION}"
 
-      - name: Pick build channel flag from branch name
-        id: channel
+      - name: Build and verify permanently signed KSWITCH APK
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_CERT_SHA256: ${{ secrets.ANDROID_CERT_SHA256 }}
+          GIT_TAG_NAME: "0.1.0"
+        shell: bash
         run: |
-          case "${{ github.ref_name }}" in
-            nightly) echo "flag=-n" >> "$GITHUB_OUTPUT"; echo "name=nightly" >> "$GITHUB_OUTPUT" ;;
-            experimental) echo "flag=-e" >> "$GITHUB_OUTPUT"; echo "name=experimental" >> "$GITHUB_OUTPUT" ;;
-            *) echo "flag=" >> "$GITHUB_OUTPUT"; echo "name=standard" >> "$GITHUB_OUTPUT" ;;
-          esac
-
-      - name: Build APK (standard flavor, Release)
-        run: |
-          export ANDROID_NDK_ROOT="${ANDROID_SDK_ROOT}/ndk/${NDK_VERSION}"
+          set -euo pipefail
+          umask 077
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/kswitch-release.jks"
+          trap 'rm -f "$ANDROID_KEYSTORE_FILE"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_B64" | base64 --decode > "$ANDROID_KEYSTORE_FILE"
+          expected=$(keytool -exportcert -keystore "$ANDROID_KEYSTORE_FILE" -alias "$ANDROID_KEY_ALIAS" -storepass:env ANDROID_KEYSTORE_PASS | sha256sum | cut -d' ' -f1)
+          pinned=$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')
+          [[ "$pinned" =~ ^[a-f0-9]{64}$ && "$expected" == "$pinned" ]] || { echo "::error::KSWITCH signing certificate does not match the permanent fingerprint."; exit 1; }
+          export ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/$NDK_VERSION"
           export CCACHE_DIR="$HOME/.cache/ccache"
           mkdir -p "$CCACHE_DIR"
           ccache --max-size=5G
-          chmod +x .ci/android/build.sh
-          CCACHE=true .ci/android/build.sh -t standard -b Release ${{ steps.channel.outputs.flag }}
-          ccache --show-stats
+          cd src/android
+          chmod +x gradlew
+          ./gradlew :app:assembleMainlineRelease -PYUZU_ANDROID_ARGS="-DUSE_CCACHE=true -DENABLE_UPDATE_CHECKER=OFF" -Dorg.gradle.caching=true
+          APK="app/build/outputs/apk/mainline/release/app-mainline-release.apk"
+          test -f "$APK"
+          signer="$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner"
+          report=$("$signer" verify --print-certs "$APK")
+          actual=$(printf '%s\n' "$report" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          test "$actual" = "$expected"
+          "$ANDROID_SDK_ROOT/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='io.github.reiprata.kswitch'"
+          mkdir -p ../../artifacts
+          cp "$APK" "../../artifacts/KSWITCH-0.1.0-${GITHUB_SHA:0:7}.apk"
+          printf 'APK signature verified: %s\n' "$actual" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload APK/AAB artifacts
-        if: always()
+      - name: Upload verified APK
         uses: actions/upload-artifact@v4
         with:
-          name: lemon-project-${{ steps.channel.outputs.name }}-release
-          path: artifacts/
-          retention-days: 14
-          if-no-files-found: warn
+          name: KSWITCH-Android-preview
+          path: artifacts/KSWITCH-*.apk
+          retention-days: 90
+          if-no-files-found: error

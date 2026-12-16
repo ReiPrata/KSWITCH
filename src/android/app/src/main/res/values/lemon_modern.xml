@@ -4,36 +4,36 @@ SPDX-FileCopyrightText: Copyright 2026 Lemon-Project
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <resources>
-    <!-- The redesigned interface's palette: warm near-black, lemon yellow, red only for danger. -->
-    <color name="lemon_m_background">#0F0E0C</color>
-    <color name="lemon_m_surface">#151412</color>
-    <color name="lemon_m_surface_variant">#26231F</color>
-    <color name="lemon_m_on_surface">#F5F0E6</color>
-    <color name="lemon_m_on_surface_variant">#BDB5A8</color>
-    <color name="lemon_m_outline">#5A544D</color>
-    <color name="lemon_m_outline_variant">#3A3631</color>
-    <color name="lemon_m_primary">#FFD43B</color>
-    <color name="lemon_m_on_primary">#1A1814</color>
-    <color name="lemon_m_primary_container">#4A3D00</color>
-    <color name="lemon_m_on_primary_container">#FFE27A</color>
-    <color name="lemon_m_secondary">#D9CDAE</color>
-    <color name="lemon_m_on_secondary">#2A2723</color>
-    <color name="lemon_m_secondary_container">#33302A</color>
-    <color name="lemon_m_on_secondary_container">#EDE3C8</color>
-    <color name="lemon_m_tertiary">#FF8A78</color>
-    <color name="lemon_m_on_tertiary">#3A0A04</color>
-    <color name="lemon_m_tertiary_container">#5C1D12</color>
-    <color name="lemon_m_on_tertiary_container">#FFDAD3</color>
+    <!-- The redesigned interface's palette: KSWITCH near-black, cyan, violet; red only for danger. -->
+    <color name="lemon_m_background">#080B14</color>
+    <color name="lemon_m_surface">#111827</color>
+    <color name="lemon_m_surface_variant">#202B40</color>
+    <color name="lemon_m_on_surface">#F1F5F9</color>
+    <color name="lemon_m_on_surface_variant">#CBD5E1</color>
+    <color name="lemon_m_outline">#64748B</color>
+    <color name="lemon_m_outline_variant">#334155</color>
+    <color name="lemon_m_primary">#38BDF8</color>
+    <color name="lemon_m_on_primary">#082F49</color>
+    <color name="lemon_m_primary_container">#164E63</color>
+    <color name="lemon_m_on_primary_container">#BAE6FD</color>
+    <color name="lemon_m_secondary">#A78BFA</color>
+    <color name="lemon_m_on_secondary">#2E1065</color>
+    <color name="lemon_m_secondary_container">#3B276C</color>
+    <color name="lemon_m_on_secondary_container">#EDE9FE</color>
+    <color name="lemon_m_tertiary">#8B5CF6</color>
+    <color name="lemon_m_on_tertiary">#FFFFFF</color>
+    <color name="lemon_m_tertiary_container">#4C1D95</color>
+    <color name="lemon_m_on_tertiary_container">#EDE9FE</color>
     <color name="lemon_m_error">#FF6B57</color>
     <color name="lemon_m_on_error">#3A0A04</color>
     <color name="lemon_m_error_container">#5C1D12</color>
     <color name="lemon_m_on_error_container">#FFDAD3</color>
-    <color name="lemon_m_container_lowest">#0B0A09</color>
-    <color name="lemon_m_container_low">#181614</color>
-    <color name="lemon_m_container">#1F1D1A</color>
-    <color name="lemon_m_container_high">#26231F</color>
-    <color name="lemon_m_container_highest">#2E2B27</color>
-    <color name="lemon_m_surface_bright">#34302B</color>
+    <color name="lemon_m_container_lowest">#060810</color>
+    <color name="lemon_m_container_low">#0F172A</color>
+    <color name="lemon_m_container">#111827</color>
+    <color name="lemon_m_container_high">#1E293B</color>
+    <color name="lemon_m_container_highest">#26354A</color>
+    <color name="lemon_m_surface_bright">#334155</color>
 
     <style name="ShapeAppearance.Lemon.Small" parent="">
         <item name="cornerFamily">rounded</item>

@@ -4,16 +4,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
     <!-- General application strings -->
-    <string name="app_name" translatable="false">Lemon</string>
+    <string name="app_name" translatable="false">KSWITCH</string>
     <string name="app_disclaimer">This software will run games for the Nintendo Switch game console. No game titles or keys are included.&lt;br /&gt;&lt;br /&gt;Before you begin, please locate your <![CDATA[<b> prod.keys </b>]]> file on your device storage.</string>
     <string name="notice_notification_channel_name">Notices and errors</string>
     <string name="notice_notification_channel_id" translatable="false">noticesAndErrors</string>
     <string name="notice_notification_channel_description">Shows notifications when something goes wrong.</string>
     <string name="notification_permission_not_granted">Notification permission not granted!</string>
-    <string name="app_notification_channel_name" translatable="false">Lemon</string>
-    <string name="app_notification_channel_id" translatable="false">Lemon</string>
-    <string name="app_notification_channel_description">Lemon Switch emulator notifications</string>
-    <string name="app_notification_running">Lemon is Running</string>
+    <string name="app_notification_channel_name" translatable="false">KSWITCH</string>
+    <string name="app_notification_channel_id" translatable="false">KSWITCH</string>
+    <string name="app_notification_channel_description">KSWITCH Switch emulator notifications</string>
+    <string name="app_notification_running">KSWITCH is Running</string>
     <string name="seconds">Seconds</string>
 
     <!-- Spinbox strings -->
@@ -214,7 +214,7 @@
 
     <!-- Setup strings -->
     <string name="welcome">Welcome!</string>
-    <string name="welcome_description">Learn how to setup &lt;b>Lemon&lt;/b> and jump into emulation.</string>
+    <string name="welcome_description">Learn how to setup &lt;b>KSWITCH&lt;/b> and jump into emulation.</string>
     <string name="get_started">Get started</string>
     <string name="keys">Keys</string>
     <string name="keys_description">Select your &lt;b>prod.keys&lt;/b> file</string>
@@ -273,7 +273,7 @@
     <string name="lemon_tab_data">Data and saves</string>
     <string name="lemon_search_settings">Search settings</string>
     <string name="settings_search_no_results">No settings match your search</string>
-    <string name="lemon_welcome_title">Welcome to Lemon</string>
+    <string name="lemon_welcome_title">Welcome to KSWITCH</string>
     <string name="lemon_welcome_subtitle">Switch on your Android, tuned for Adreno</string>
     <string name="lemon_welcome_feature_driver">Lemon-Ade GPU driver built in</string>
     <string name="lemon_welcome_feature_lite">Lighter settings for less powerful GPUs</string>
@@ -281,9 +281,9 @@
     <string name="lemon_welcome_feature_savestate">Quick save in any game</string>
     <string name="lemon_welcome_start">Get started</string>
     <string name="lemon_ui_modern_title">New interface</string>
-    <string name="lemon_ui_modern_description">The redesigned Lemon interface. Turn it off to go back to the classic one; it applies when you return to the library.</string>
+    <string name="lemon_ui_modern_description">The redesigned KSWITCH interface. Turn it off to go back to the classic one; it applies when you return to the library.</string>
     <string name="manage_game_folders">Manage game folders</string>
-    <string name="select_games_folder_description">Allows Lemon to populate the games list</string>
+    <string name="select_games_folder_description">Allows KSWITCH to populate the games list</string>
     <string name="add_games_warning">Skip selecting games folder?</string>
     <string name="add_games_warning_description">Games won\'t be displayed in the Games list if a folder isn\'t selected.</string>
     <string name="add_games_warning_help">https://yuzu-mirror.github.io/help/quickstart/#dumping-games</string>
@@ -446,15 +446,15 @@
     <string name="search_recently_played">Recently played</string>
     <string name="search_recently_added">Recently added</string>
     <string name="filter_favorites">Favorites</string>
-    <string name="open_user_folder">Open Lemon folder</string>
-    <string name="open_user_folder_description">Manage Lemon\'s internal files</string>
+    <string name="open_user_folder">Open KSWITCH folder</string>
+    <string name="open_user_folder_description">Manage KSWITCH\'s internal files</string>
     <string name="app_settings_description">Modify the behavior and look of the app</string>
     <string name="no_file_manager">No file manager found</string>
-    <string name="notification_no_directory_link">Could not open Lemon directory</string>
+    <string name="notification_no_directory_link">Could not open KSWITCH directory</string>
     <string name="notification_no_directory_link_description">Please locate the user folder with the file manager\'s side panel manually.</string>
     <string name="manage_save_data">Manage save data</string>
     <string name="migrate_from_emulator">Migrate from another emulator</string>
-    <string name="migrate_from_emulator_description">Bring your saves over from Eden, Citron or yuzu without opening them (plus keys and firmware if Lemon has none yet)</string>
+    <string name="migrate_from_emulator_description">Bring your saves over from Eden, Citron or yuzu without opening them (plus keys and firmware if KSWITCH has none yet)</string>
     <string name="migrate_from_emulator_setup_description">Coming from another emulator? Import your saves, keys and firmware in one step</string>
     <string name="migrate_no_sources">No compatible emulator found. Eden, Citron, yuzu and other yuzu-based emulators are supported.</string>
     <string name="migrate_choose_source">Migrate from</string>
@@ -462,17 +462,17 @@
     <string name="migrate_nothing">There is nothing to import from %1$s.</string>
     <string name="migrate_confirm_title">Migrate from %1$s</string>
     <string name="migrate_found_saves">Saves found: %1$d</string>
-    <string name="migrate_found_conflicts">%1$d of those games already have a save in Lemon.</string>
-    <string name="migrate_found_keys">Your keys will be imported too (Lemon has none yet).</string>
-    <string name="migrate_found_firmware">Your firmware will be imported too (Lemon has none yet).</string>
-    <string name="migrate_replace">Replace Lemon saves</string>
-    <string name="migrate_keep">Keep Lemon saves</string>
+    <string name="migrate_found_conflicts">%1$d of those games already have a save in KSWITCH.</string>
+    <string name="migrate_found_keys">Your keys will be imported too (KSWITCH has none yet).</string>
+    <string name="migrate_found_firmware">Your firmware will be imported too (KSWITCH has none yet).</string>
+    <string name="migrate_replace">Replace KSWITCH saves</string>
+    <string name="migrate_keep">Keep KSWITCH saves</string>
     <string name="migrate_import">Import</string>
     <string name="migrating">Migrating</string>
-    <string name="migrate_done">Imported: %1$d · Kept from Lemon: %2$d · Failed: %3$d</string>
+    <string name="migrate_done">Imported: %1$d · Kept from KSWITCH: %2$d · Failed: %3$d</string>
     <string name="migrate_done_keys">Keys imported.</string>
     <string name="migrate_done_firmware">Firmware imported.</string>
-    <string name="migrate_done_backup">The Lemon saves that were replaced are backed up in %1$s</string>
+    <string name="migrate_done_backup">The KSWITCH saves that were replaced are backed up in %1$s</string>
     <string name="manage_save_data_description">Save data found. Please select an option below.</string>
     <string name="import_save_warning">Import save data</string>
     <string name="import_save_warning_description">This will overwrite all existing save data with the provided file. Are you sure that you want to continue?</string>
@@ -488,13 +488,13 @@
     <string name="firmware_installed_failure_description">Make sure the firmware nca files are at the root of the zip and try again.</string>
     <string name="firmware_uninstalled_failure">Firmware uninstallation failed</string>
     <string name="share_log">Share debug logs</string>
-    <string name="share_log_description">Share Lemon\'s log file to debug issues</string>
+    <string name="share_log_description">Share KSWITCH\'s log file to debug issues</string>
     <string name="share_log_missing">No log file found</string>
     <string name="share_gpu_log">Share GPU logs</string>
-    <string name="share_gpu_log_description">Share Lemon\'s GPU log file to debug graphics issues</string>
+    <string name="share_gpu_log_description">Share KSWITCH\'s GPU log file to debug graphics issues</string>
     <string name="share_gpu_log_missing">No GPU log file found</string>
     <string name="share_crash_log">Share crash log</string>
-    <string name="share_crash_log_description">Share the last crash Lemon recorded to help report a bug</string>
+    <string name="share_crash_log_description">Share the last crash KSWITCH recorded to help report a bug</string>
     <string name="share_crash_log_missing">No crash log found</string>
     <string name="install_game_content">Install game content</string>
     <string name="install_game_content_description">Install game updates or DLC</string>
@@ -509,7 +509,7 @@
     <string name="install_game_content_help_link">https://yuzu-mirror.github.io/help/quickstart/#dumping-installed-updates</string>
     <string name="custom_driver_not_supported">Custom drivers not supported</string>
     <string name="custom_driver_not_supported_description">Custom driver loading isn\'t currently supported for this device.\nCheck this option again in the future to see if support was added!</string>
-    <string name="manage_lemon_data">Manage Lemon data</string>
+    <string name="manage_lemon_data">Manage KSWITCH data</string>
     <string name="manage_lemon_data_description">Import/export firmware, keys, user data, and more!</string>
     <string name="game_folders">Game folders</string>
     <string name="deep_scan">Deep scan</string>
@@ -589,13 +589,13 @@
     <string name="user_data_import_success">User data imported successfully</string>
     <string name="user_data_export_cancelled">Export cancelled</string>
     <string name="user_data_import_failed_description">Make sure the user data folders are at the root of the zip folder and contain a config file at config/config.ini and try again.</string>
-    <string name="github_link" translatable="false">https://github.com/Ghael-V/Lemon-Project</string>
+    <string name="github_link" translatable="false">https://github.com/ReiPrata/KSWITCH</string>
     <string name="github_link_button">GitHub (mirror)</string>
     <string name="discord_link" translatable="false">https://discord.com/invite/PEE7Q5TVM5</string>
     <string name="discord_link_button">Discord</string>
     <string name="website_link" translatable="false">https://lemon-emu.org</string>
     <string name="website_link_button">Website</string>
-    <string name="source_link" translatable="false">https://git.lemon-emu.org/lemon/Lemon-Project</string>
+    <string name="source_link" translatable="false">https://github.com/ReiPrata/KSWITCH/tree/kswitch/development</string>
     <string name="source_link_button">Source code</string>
     <string name="guide_link">https://lemon-emu.org/guide.html</string>
     <string name="guide_link_button">Settings guide</string>
@@ -778,7 +778,7 @@
     <string name="extended_logging">Enable extended logging</string>
     <string name="extended_logging_description">Increases the maximum log file size from 100 MiB to 1 GiB.</string>
     <string name="log_filter">Log filter</string>
-    <string name="log_filter_description">Controls Lemon\'s log categories. Example: *:Info Service.LM:Debug</string>
+    <string name="log_filter_description">Controls KSWITCH\'s log categories. Example: *:Info Service.LM:Debug</string>
 
     <!-- GPU Logging strings -->
     <string name="gpu_logging_header">GPU Logging</string>
@@ -905,7 +905,7 @@
     <string name="settings_reset">Settings reset</string>
     <string name="reset_everything">Reset all settings</string>
     <string name="reset_everything_description">Back to the default values of a fresh install</string>
-    <string name="reset_everything_dialog_description">Every setting goes back to the value a fresh install of Lemon has: graphics, system, controls and button mappings, audio, the on-screen controller layout and the app options. Anything you tuned yourself, such as resolution, GPU mode or the graphics driver, goes back to the default. Your game folders, storage locations, keys, firmware and saves are kept. This can not be undone.</string>
+    <string name="reset_everything_dialog_description">Every setting goes back to the value a fresh install of KSWITCH has: graphics, system, controls and button mappings, audio, the on-screen controller layout and the app options. Anything you tuned yourself, such as resolution, GPU mode or the graphics driver, goes back to the default. Your game folders, storage locations, keys, firmware and saves are kept. This can not be undone.</string>
     <string name="reset_everything_delete_game_settings">Also delete the custom settings of every game</string>
     <string name="reset_everything_delete_game_settings_hint">Each game goes back to the general settings. This also removes its own controller layout and which of its updates, DLC and mods were switched off.</string>
     <string name="reset_everything_confirm">Reset</string>
@@ -948,7 +948,7 @@
     <string name="installed_label">%1$s (Installed)</string>
     <string name="system_gpu_driver">System GPU driver</string>
     <string name="bundled_driver_reverted_title">Switched back to the system GPU driver</string>
-    <string name="bundled_driver_reverted_description">The built-in Lemon-Ade driver closed the app before the game could show anything, so Lemon went back to your device\'s system driver. You can pick another driver in Settings &gt; GPU driver manager.</string>
+    <string name="bundled_driver_reverted_description">The built-in Lemon-Ade driver closed the app before the game could show anything, so KSWITCH went back to your device\'s system driver. You can pick another driver in Settings &gt; GPU driver manager.</string>
     <string name="installing_driver">Installing driver…</string>
 
     <!-- GPU driver fetcher -->
@@ -975,9 +975,9 @@
     <string name="adaptive_performance_description">Automatically lowers graphics settings if the device overheats or can\'t keep up, and notifies you when it does</string>
     <string name="thermal_throttle_applied">Device is running hot - switched to Speed mode</string>
     <string name="perf_throttle_applied">Performance is low - switched to Speed mode</string>
-    <string name="adaptive_performance_notif_title">Lemon reduced graphics settings</string>
-    <string name="adaptive_performance_notif_thermal_text">Your device got too hot, so Lemon switched to Speed mode. Tap to open Settings if you\'d like to turn this off.</string>
-    <string name="adaptive_performance_notif_perf_text">This game was running well below full speed, so Lemon switched to Speed mode. Tap to open Settings if you\'d like to turn this off.</string>
+    <string name="adaptive_performance_notif_title">KSWITCH reduced graphics settings</string>
+    <string name="adaptive_performance_notif_thermal_text">Your device got too hot, so KSWITCH switched to Speed mode. Tap to open Settings if you\'d like to turn this off.</string>
+    <string name="adaptive_performance_notif_perf_text">This game was running well below full speed, so KSWITCH switched to Speed mode. Tap to open Settings if you\'d like to turn this off.</string>
     <string name="enabled">Enabled</string>
     <string name="preset_speed">Speed</string>
     <string name="preset_speed_description">Lighter settings for less powerful devices</string>
@@ -1026,7 +1026,7 @@
     <string name="custom_nand_directory">NAND Directory</string>
     <string name="custom_nand_directory_description">Set a custom path for NAND storage</string>
     <string name="nand_migration">Move installed content</string>
-    <string name="nand_migration_question">Copy the firmware, updates, DLC and saves to the new folder? If you skip this, Lemon will not find them there.</string>
+    <string name="nand_migration_question">Copy the firmware, updates, DLC and saves to the new folder? If you skip this, KSWITCH will not find them there.</string>
     <string name="nand_migration_replace_question">The new folder already has content. Copy the firmware, updates, DLC and saves there? Files with the same name will be replaced.</string>
     <string name="nand_migration_copying">Copying content</string>
     <string name="nand_migration_no_space">Not enough free space: %1$s needed, %2$s available</string>
@@ -1049,7 +1049,7 @@
     <string name="remove_from_favorites">Remove from favorites</string>
     <string name="add_to_home_screen">Add to Home Screen</string>
     <string name="widget_description">Launch your most recently played game</string>
-    <string name="widget_no_recent_game">Open Lemon</string>
+    <string name="widget_no_recent_game">Open KSWITCH</string>
     <string name="widget_game_icon_desc">Game icon</string>
     <string name="per_game_settings_description">Edit settings specific to this game</string>
     <string name="launch_options">Launch config</string>
@@ -1093,7 +1093,7 @@
     <string name="clear_shader_cache_warning_description">You will experience more stuttering as the shader cache regenerates</string>
     <string name="cleared_shaders_successfully">Cleared shaders successfully</string>
     <string name="driver_shader_wipe_dialog_title">Shaders Cleared</string>
-    <string name="driver_shader_wipe_dialog_message">Lemon has cleared this game\'s shader cache, as it does whenever its GPU driver changes: shaders built by another driver can crash the game or draw it wrong. Expect some stutter while they are built again.</string>
+    <string name="driver_shader_wipe_dialog_message">KSWITCH has cleared this game\'s shader cache, as it does whenever its GPU driver changes: shaders built by another driver can crash the game or draw it wrong. Expect some stutter while they are built again.</string>
     <string name="addons_game">Addons: %1$s</string>
     <string name="save_data">Save data</string>
     <string name="save_data_description">Manage save data specific to this game</string>
@@ -1554,7 +1554,7 @@
     <string name="enable_qlaunch_button">QLaunch</string>
     <string name="enable_qlaunch_button_description">Show the button to launch QLaunch</string>
     <string name="boot_into_qlaunch">Start in QLaunch</string>
-    <string name="boot_into_qlaunch_description">Opening Lemon from the launcher starts QLaunch, the console\'s home menu. Needs the firmware.</string>
+    <string name="boot_into_qlaunch_description">Opening KSWITCH from the launcher starts QLaunch, the console\'s home menu. Needs the firmware.</string>
 
     <!-- App Language -->
     <string name="app_language">App Language</string>
@@ -1588,7 +1588,7 @@
 
     <!-- Static Themes -->
     <string name="static_theme_color">Theme Color</string>
-    <string name="lemon_theme">Lemon</string>
+    <string name="lemon_theme">KSWITCH</string>
     <string name="violet">Violet</string>
     <string name="blue">Blue</string>
     <string name="cyan">Cyan</string>
@@ -1634,10 +1634,10 @@
     <string name="settings_online_description">Nextendo Network and airplane mode</string>
     <string name="settings_content">Content and data</string>
     <string name="settings_content_description">Game folders, keys and firmware, saves and storage paths</string>
-    <string name="settings_lemon">Lemon</string>
+    <string name="settings_lemon">KSWITCH</string>
     <string name="settings_lemon_description">App language, look, updates and library buttons</string>
     <string name="settings_help">Help</string>
-    <string name="settings_help_description">Share logs, system information and about Lemon</string>
+    <string name="settings_help_description">Share logs, system information and about KSWITCH</string>
     <string name="settings_advanced_debug">Advanced and debug</string>
     <string name="settings_advanced_debug_description">CPU options, logging and developer tools</string>
     <string name="settings_graphics_advanced">Advanced graphics</string>
@@ -2430,15 +2430,18 @@ along with this program. If not, see https://www.gnu.org/licenses/gpl-3.0.html
     <string name="ai_setting_gpu_unswizzle_enabled">Decode 3D textures on the GPU</string>
     <string name="ai_setting_use_docked_mode">Docked mode</string>
     <!-- Frontends (ExternalGameActivity) -->
-    <string name="external_game_not_found">That game is not in Lemon\'s library</string>
-    <string name="external_close_game_first">Close the game in Lemon first</string>
+    <string name="external_game_not_found">That game is not in KSWITCH\'s library</string>
+    <string name="external_close_game_first">Close the game in KSWITCH first</string>
     <string name="external_zip_wrong_game">The file has no save data for %1$s</string>
     <string name="external_import_saves_title">Replace the save data?</string>
-    <string name="external_import_saves_message">This replaces the save data of %1$s in Lemon with the one in the file. The current save data is lost.</string>
+    <string name="external_import_saves_message">This replaces the save data of %1$s in KSWITCH with the one in the file. The current save data is lost.</string>
     <string name="external_replace">Replace</string>
     <string name="external_no_saves">%1$s has no save data yet</string>
     <string name="external_export_saves_title">Share the save data?</string>
     <string name="external_export_saves_message">%1$s asks for a copy of the save data of %2$s.</string>
     <string name="external_allow">Allow</string>
     <string name="external_another_app">Another app</string>
+    <string name="kswitch_whats_new_title">KSWITCH — What is new</string>
+    <string name="kswitch_whats_new_body">Welcome to the first KSWITCH preview.\n\n• Original KSWITCH icon and cyan/violet theme.\n• Lemon 1.7.1 base, including Lemon-Ade for supported Adreno GPUs.\n• Separate app ID and permanent APK signature.\n• New build notice.\n\nCore and driver compatibility still need device testing.</string>
+    <string name="kswitch_whats_new_continue">Continue</string>
 </resources>

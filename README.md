@@ -1,3 +1,11 @@
+# KSWITCH
+
+KSWITCH is an independent Android emulator preview derived from Lemon 1.7.1, Eden and yuzu. The project keeps upstream source, credits and GPL licenses. It is not affiliated with Nintendo or the upstream teams. The initial focus is Snapdragon 8 Elite / Adreno 830, with a separate Android application ID and permanent signing. No games, firmware or keys are distributed with KSWITCH.
+
+**Development:** `kswitch/development`. APKs are available through the KSWITCH Android Preview workflow after the signing checks pass.
+
+The original upstream documentation is retained below for attribution and reference.
+
 <!--
 # SPDX-FileCopyrightText: Copyright 2026 Lemon-Project
 # SPDX-License-Identifier: GPL-3.0-or-later

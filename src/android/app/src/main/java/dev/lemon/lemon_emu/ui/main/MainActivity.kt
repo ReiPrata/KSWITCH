@@ -180,24 +180,8 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
         val firstTimeSetup = PreferenceManager.getDefaultSharedPreferences(applicationContext)
                 .getBoolean(Settings.PREF_FIRST_APP_LAUNCH, true)
 
-        if (firstTimeSetup) {
-            WhatsNewDialogFragment.markSeen(this)
-        }
-
-        // Once per launch; on a recreation (theme setup, rotation) the system restores the dialogs.
         if (!firstTimeSetup && savedInstanceState == null) {
-            // One notice at a time: what's new first, the support card on a later launch. The last
-            // Lemon Lite says goodbye instead.
-            if (BuildConfig.LITE) {
-                LiteFarewellDialogFragment.onAppLaunch(this, supportFragmentManager)
-            } else if (!WhatsNewDialogFragment.onAppLaunch(this, supportFragmentManager)) {
-                SupportDialogFragment.onAppLaunch(this, supportFragmentManager)
-            }
-            if (NativeLibrary.isUpdateCheckerEnabled() &&
-                BooleanSetting.ENABLE_UPDATE_CHECKS.getBoolean()
-            ) {
-                checkForUpdates()
-            }
+            showKswitchWhatsNew()
         }
         setUpBundledDriver()
         setInsets()
@@ -419,6 +403,22 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
 
     fun finishSetup(navController: NavController) {
         navController.navigate(R.id.action_firstTimeSetupFragment_to_gamesFragment)
+        binding.root.post { showKswitchWhatsNew() }
+    }
+
+    private fun showKswitchWhatsNew() {
+        if (isFinishing || isDestroyed) return
+        val prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+        val key = "kswitch_last_seen_version"
+        if (prefs.getInt(key, 0) == BuildConfig.VERSION_CODE) return
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.kswitch_whats_new_title)
+            .setMessage(R.string.kswitch_whats_new_body)
+            .setCancelable(false)
+            .setPositiveButton(R.string.kswitch_whats_new_continue) { _, _ ->
+                prefs.edit().putInt(key, BuildConfig.VERSION_CODE).apply()
+            }
+            .show()
     }
 
     private fun setUpNavigation(navController: NavController) {

@@ -73,7 +73,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.lemon.lemon_emulator"
+        applicationId = "io.github.reiprata.kswitch"
         minSdk = 24
         targetSdk = 36
         versionName = getGitVersion()
@@ -133,13 +133,13 @@ android {
 
                 if (isNightly) {
                     arguments.addAll(listOf(
-                        "-DENABLE_UPDATE_CHECKER=ON",
+                        "-DENABLE_UPDATE_CHECKER=OFF",
                         "-DNIGHTLY_BUILD=ON",
                     ))
                 } else {
                     // The mainline/standard build is what actually gets published to GitHub
                     // Releases - it needs the update checker too, not just nightly.
-                    arguments.add("-DENABLE_UPDATE_CHECKER=ON")
+                    arguments.add("-DENABLE_UPDATE_CHECKER=OFF")
                 }
 
                 abiFilters("arm64-v8a")
@@ -148,6 +148,9 @@ android {
     }
 
     val keystoreFile = System.getenv("ANDROID_KEYSTORE_FILE")
+    if (System.getenv("GITHUB_ACTIONS") == "true" && System.getenv("GITHUB_REF_NAME") == "kswitch/development") {
+        require(!keystoreFile.isNullOrBlank()) { "KSWITCH permanent signing key required" }
+    }
     signingConfigs {
         if (keystoreFile != null) {
             create("release") {
@@ -252,8 +255,8 @@ android {
             // APerformanceHint).
             minSdk = 31
 
-            manifestPlaceholders += mapOf("appNameBase" to "Lemon")
-            resValue("string", "app_name_suffixed", "Lemon")
+            manifestPlaceholders += mapOf("appNameBase" to "KSWITCH")
+            resValue("string", "app_name_suffixed", "KSWITCH")
 
             ndk {
                 abiFilters += listOf("arm64-v8a")
@@ -372,7 +375,7 @@ android {
 
         // apply nightly/experimental suffix I/A
         resValue("string", "app_name_suffixed", "$currentName$suffix")
-        resValue("string", "app_name", "Lemon$suffix")
+        resValue("string", "app_name", "KSWITCH$suffix")
     }
 
     sourceSets {
