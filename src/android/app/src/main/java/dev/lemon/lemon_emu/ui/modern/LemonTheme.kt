@@ -13,17 +13,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.lemon.lemon_emu.R
 
-/** Lemon's palette: warm near-black surfaces, lemon yellow for the main action, red only for danger. */
+/** KSWITCH palette: deep navy, cyan for actions, violet accents and red for danger. */
 object LemonColors {
-    val Background = Color(0xFF0F0E0C)
-    val Surface = Color(0xFF1F1D1A)
-    val SurfaceRaised = Color(0xFF2A2723)
-    val Outline = Color(0xFF3A3631)
-    val Text = Color(0xFFF5F0E6)
-    val TextMuted = Color(0xFFBDB5A8)
-    val Lemon = Color(0xFFFFD43B)
-    val OnLemon = Color(0xFF1A1814)
-    val Red = Color(0xFFF0432E)
+    val Background = Color(0xFF080B14)
+    val Surface = Color(0xFF111827)
+    val SurfaceRaised = Color(0xFF202B40)
+    val Outline = Color(0xFF334155)
+    val Text = Color(0xFFF1F5F9)
+    val TextMuted = Color(0xFFCBD5E1)
+    val Lemon = Color(0xFF38BDF8)
+    val OnLemon = Color(0xFF082F49)
+    val Violet = Color(0xFFA78BFA)
+    val Red = Color(0xFFFF6B57)
 }
 
 /** Title face (Bricolage Grotesque) and body face (DM Sans), both variable fonts bundled in res/font. */

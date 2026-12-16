@@ -2511,7 +2511,9 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
     @SuppressLint("DefaultLocale")
     private fun updateShowStatsOverlay() {
         val showPerfOverlay = BooleanSetting.SHOW_PERFORMANCE_OVERLAY.getBoolean()
+        perfStatsRunnable?.let { perfStatsUpdateHandler.removeCallbacks(it) }
         binding.showStatsOverlayText.apply {
+            setShadowLayer(3f, 0f, 1f, android.graphics.Color.BLACK)
             setTextColor(
                 MaterialColors.getColor(
                     this,
@@ -2714,7 +2716,9 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
     private fun updateSocOverlay() {
         val showSOCOverlay = BooleanSetting.SHOW_SOC_OVERLAY.getBoolean()
+        socRunnable?.let { socUpdateHandler.removeCallbacks(it) }
         binding.showSocOverlayText.apply {
+            setShadowLayer(3f, 0f, 1f, android.graphics.Color.BLACK)
             setTextColor(
                 MaterialColors.getColor(
                     this,
@@ -2742,7 +2746,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
                             NativeConfig.isPerGameConfigLoaded()
                         )
                     ) {
-                        appendWithPipe(buildId)
+                        appendWithPipe("KSWITCH ${dev.lemon.lemon_emu.BuildConfig.VERSION_NAME} ($buildId)")
                     }
 
                     if (BooleanSetting.SHOW_DRIVER_VERSION.getBoolean(

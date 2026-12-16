@@ -227,7 +227,7 @@ fun ShortcutTile(
             .clip(shape)
             .background(LemonColors.SurfaceRaised.copy(alpha = 0.55f))
             .border(1.dp, LemonColors.Text.copy(alpha = 0.16f), shape)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .padding(horizontal = 5.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -238,14 +238,13 @@ fun ShortcutTile(
             modifier = Modifier.size(28.dp)
         )
         Spacer(Modifier.height(8.dp))
-        // One line, made smaller until it fits: wrapped at a space, only the label's first word
-        // showed ("Game" for "Game folders"), from the left edge.
+        // Two centered lines for translated labels, with shared size fallback.
         val fit = labelFit ?: remember(label, labelSize) { LabelFit(labelSize) }
         BasicText(
             text = label,
             style = LemonType.Button.copy(fontSize = fit.size, textAlign = TextAlign.Center),
-            maxLines = 1,
-            softWrap = false,
+            maxLines = 2,
+            softWrap = true,
             overflow = TextOverflow.Ellipsis,
             onTextLayout = { result ->
                 if (result.hasVisualOverflow) {

@@ -576,7 +576,7 @@
     <string name="team_lemon_members" translatable="false">Ghael · Seak · Sidgey · BitRanger · rcssf</string>
     <string name="patrons_thanks">Thanks to our patrons, Gi4nnelli, Xaphiron, Seak, Overlord, Lucky-Kris, Xefir, Pieguy744 and Wiz, for supporting Lemon!</string>
     <string name="team_link">https://lemon-emu.org/#team</string>
-    <string name="logo_credit">Logo designed by Madeleine, who made it for free and with endless patience. Thank you so much, Madeleine!</string>
+    <string name="logo_credit">Original Lemon logo designed by Madeleine, who made it for free and with endless patience. Thank you so much, Madeleine!</string>
     <string name="contributors_link" translatable="false">https://github.com/Ghael-V/Lemon-Project#special-thanks</string>
     <string name="licenses_description">Open-source projects that make Lemon possible</string>
     <string name="build">Build</string>
@@ -2442,6 +2442,6 @@ along with this program. If not, see https://www.gnu.org/licenses/gpl-3.0.html
     <string name="external_allow">Allow</string>
     <string name="external_another_app">Another app</string>
     <string name="kswitch_whats_new_title">KSWITCH — What is new</string>
-    <string name="kswitch_whats_new_body">Welcome to the first KSWITCH preview.\n\n• Original KSWITCH icon and cyan/violet theme.\n• Lemon 1.7.1 base, including Lemon-Ade for supported Adreno GPUs.\n• Separate app ID and permanent APK signature.\n• New build notice.\n\nCore and driver compatibility still need device testing.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.2.0\n\n• Cyan and violet theme throughout the modern interface.\n• KSWITCH logo on welcome, library and about screens.\n• Brazilian Portuguese improvements and clearer library shortcuts.\n• Performance overlay readability and version identification.\n\nThe emulation core and permanent APK signature are unchanged. Driver and performance tests are ongoing.</string>
     <string name="kswitch_whats_new_continue">Continue</string>
 </resources>

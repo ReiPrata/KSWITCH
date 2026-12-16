@@ -933,6 +933,6 @@
     <string name="licenses">Licenças</string>
     <string name="license_fidelityfx_fsr_description">Upscaling de alta qualidade da AMD</string>
         <string name="kswitch_whats_new_title">KSWITCH — Novidades desta versão</string>
-    <string name="kswitch_whats_new_body">Bem-vindo à primeira versão de testes do KSWITCH.\n\n• Ícone próprio e tema ciano/violeta.\n• Base Lemon 1.7.1, com Lemon-Ade para GPUs Adreno compatíveis.\n• Pacote exclusivo e assinatura permanente do APK.\n• Aviso de novidades a cada compilação.\n\nCompatibilidade dos jogos e drivers ainda precisa de testes no aparelho.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.2.0\n\n• Tema ciano e violeta na interface moderna.\n• Logo KSWITCH na abertura, biblioteca e tela Sobre.\n• Melhorias de tradução e atalhos mais legíveis.\n• Indicadores de desempenho mais legíveis e identificação da versão.\n\nNúcleo de emulação e assinatura permanente preservados. Testes de drivers e desempenho continuam.</string>
     <string name="kswitch_whats_new_continue">Continuar</string>
 </resources>

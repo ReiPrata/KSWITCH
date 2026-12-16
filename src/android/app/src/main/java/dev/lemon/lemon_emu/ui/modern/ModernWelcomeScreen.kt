@@ -59,7 +59,7 @@ fun ModernWelcomeScreen(onStart: () -> Unit) {
             )
             .background(
                 Brush.radialGradient(
-                    listOf(LemonColors.Red.copy(alpha = 0.12f), Color.Transparent),
+                    listOf(LemonColors.Violet.copy(alpha = 0.16f), Color.Transparent),
                     center = Offset(0f, 1300f),
                     radius = 800f
                 )
@@ -75,7 +75,7 @@ fun ModernWelcomeScreen(onStart: () -> Unit) {
             verticalArrangement = Arrangement.Center
         ) {
             Image(
-                painter = painterResource(R.drawable.ic_launcher_foreground),
+                painter = painterResource(R.drawable.ic_kswitch),
                 contentDescription = null,
                 modifier = Modifier.size(if (landscape) 96.dp else 128.dp)
             )
