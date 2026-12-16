@@ -40,6 +40,13 @@ jobs:
             echo "::error::Configure the four KSWITCH signing secrets before building."
             exit 1
           fi
+          # Accept line wrapping and whitespace from mobile editors, not other characters.
+          set -o pipefail
+          if ! printf '%s' "$ANDROID_KEYSTORE_B64" | LC_ALL=C tr -d '[:space:]' | base64 --decode > /dev/null; then
+            echo "::error::ANDROID_KEYSTORE_B64 is invalid. Upload the original JKS as Base64 using GitHub CLI; do not paste a password, file path, or partial text."
+            exit 1
+          fi
+          echo "Base64 syntax verified; certificate verification will follow."
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -113,7 +120,8 @@ jobs:
           umask 077
           export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/kswitch-release.jks"
           trap 'rm -f "$ANDROID_KEYSTORE_FILE"' EXIT
-          printf '%s' "$ANDROID_KEYSTORE_B64" | base64 --decode > "$ANDROID_KEYSTORE_FILE"
+          printf '%s' "$ANDROID_KEYSTORE_B64" | LC_ALL=C tr -d '[:space:]' | base64 --decode > "$ANDROID_KEYSTORE_FILE"
+          test -s "$ANDROID_KEYSTORE_FILE"
           expected=$(keytool -exportcert -keystore "$ANDROID_KEYSTORE_FILE" -alias "$ANDROID_KEY_ALIAS" -storepass:env ANDROID_KEYSTORE_PASS | sha256sum | cut -d' ' -f1)
           pinned=$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')
           [[ "$pinned" =~ ^[a-f0-9]{64}$ && "$expected" == "$pinned" ]] || { echo "::error::KSWITCH signing certificate does not match the permanent fingerprint."; exit 1; }
