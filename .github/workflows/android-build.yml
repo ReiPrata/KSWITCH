@@ -123,7 +123,7 @@ jobs:
           ccache --max-size=5G
           cd src/android
           chmod +x gradlew
-          ./gradlew :app:assembleMainlineRelease -PYUZU_ANDROID_ARGS="-DUSE_CCACHE=true -DENABLE_UPDATE_CHECKER=OFF" -Dorg.gradle.caching=true
+          ./gradlew --no-daemon :app:assembleMainlineRelease -PYUZU_ANDROID_ARGS="-DUSE_CCACHE=true -DENABLE_UPDATE_CHECKER=OFF" -Dorg.gradle.caching=true
           APK="app/build/outputs/apk/mainline/release/app-mainline-release.apk"
           test -f "$APK"
           signer="$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner"
