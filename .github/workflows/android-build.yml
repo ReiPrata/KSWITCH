@@ -113,7 +113,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
           ANDROID_CERT_SHA256: ${{ secrets.ANDROID_CERT_SHA256 }}
-          GIT_TAG_NAME: "0.4.0"
+          GIT_TAG_NAME: "0.5.0"
         shell: bash
         run: |
           set -euo pipefail
@@ -140,7 +140,7 @@ jobs:
           test "$actual" = "$expected"
           "$ANDROID_SDK_ROOT/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='io.github.reiprata.kswitch'"
           mkdir -p ../../artifacts
-          cp "$APK" "../../artifacts/KSWITCH-0.4.0-${GITHUB_SHA:0:7}.apk"
+          cp "$APK" "../../artifacts/KSWITCH-0.5.0-${GITHUB_SHA:0:7}.apk"
           printf 'APK signature verified: %s\n' "$actual" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload verified APK

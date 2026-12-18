@@ -970,7 +970,7 @@
     <string name="install_recommended_driver">Install recommended driver</string>
     <string name="no_recommended_driver_available">No recommended driver found for this GPU yet</string>
     <string name="performance_preset">Mode</string>
-    <string name="performance_preset_description">Choose Speed, Normal, Quality or K-Performance Elite</string>
+    <string name="performance_preset_description">Choose Speed, Normal, Quality, Elite or Elite 2.0 FSR</string>
     <string name="adaptive_performance">Adaptive performance</string>
     <string name="adaptive_performance_description">Automatically lowers graphics settings if the device overheats or can\'t keep up, and notifies you when it does</string>
     <string name="thermal_throttle_applied">Device is running hot - switched to Speed mode</string>
@@ -2442,7 +2442,9 @@ along with this program. If not, see https://www.gnu.org/licenses/gpl-3.0.html
     <string name="external_allow">Allow</string>
     <string name="external_another_app">Another app</string>
     <string name="kswitch_whats_new_title">KSWITCH — What is new</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.4.0\n\nBrazilian Portuguese updates across settings and dialogs. The FPS overlay now shows the average of up to 12 recent game FPS readings alongside the current value. Graphics settings are unchanged.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.5.0\n\nOptional Elite 2.0 FSR mode uses 1× resolution, Fast GPU and FSR with zero sharpening. Your driver and other settings are preserved. The original Elite mode remains available.</string>
+    <string name="ks_elite_fsr">K-Performance Elite 2.0 FSR</string>
+    <string name="ks_elite_fsr_description">1× resolution, Fast GPU and FidelityFX FSR at 0% sharpening. Keeps the selected driver.</string>
     <string name="ks_fps_average">Avg %1$.1f</string>
     <string name="ks_elite">K-Performance Elite</string>
     <string name="ks_elite_description">Experimental Snapdragon 8 Elite profile. 0.75× resolution, bilinear filtering, no anti-aliasing, high GPU accuracy and synchronous shaders.</string>

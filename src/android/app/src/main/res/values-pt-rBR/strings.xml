@@ -933,7 +933,9 @@
     <string name="licenses">Licenças</string>
     <string name="license_fidelityfx_fsr_description">Upscaling de alta qualidade da AMD</string>
         <string name="kswitch_whats_new_title">KSWITCH — Novidades desta versão</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.4.0\n\nRevisão de menus, gráficos avançados, controles e avisos em português. O contador mostra os FPS atuais e a média de até 12 leituras recentes do jogo. Seus ajustes gráficos continuam iguais.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.5.0\n\nNovo perfil opcional em Configurações → Modo → Elite 2.0 FSR. Usa resolução 1×, GPU em Rápido e FSR com nitidez zero. Mantém seu driver e os demais ajustes. O perfil Elite anterior continua disponível.</string>
+    <string name="ks_elite_fsr">K-Performance Elite 2.0 FSR</string>
+    <string name="ks_elite_fsr_description">Resolução 1×, GPU em Rápido e FidelityFX FSR com nitidez em 0%. Mantém o driver selecionado.</string>
     <string name="ks_fps_average">Média %1$.1f</string>
     <string name="ks_elite">K-Performance Elite</string>
     <string name="ks_elite_description">Experimental para Snapdragon 8 Elite. Resolução 0,75×, filtro bilinear, sem antisserrilhamento, precisão alta da GPU e shaders síncronos.</string>

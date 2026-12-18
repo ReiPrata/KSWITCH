@@ -55,7 +55,7 @@
     <string name="gpu_unswizzle_disabled">Desativado</string>
     <string name="default_string">Padrão</string>
     <string name="performance_preset">Modo</string>
-    <string name="performance_preset_description">Escolha Velocidade, Normal, Qualidade ou K-Performance Elite</string>
+    <string name="performance_preset_description">Escolha Velocidade, Normal, Qualidade, Elite ou Elite 2.0 FSR</string>
     <string name="add_to_favorites">Adicionar aos favoritos</string>
     <string name="remove_from_favorites">Remover dos favoritos</string>
     <string name="add_to_home_screen">Adicionar à tela inicial</string>
