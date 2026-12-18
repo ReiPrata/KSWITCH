@@ -129,7 +129,8 @@ fun ModernLibraryScreen(
     val selected = visible.firstOrNull { it.path == selectedPath } ?: visible.firstOrNull()
 
     var console by rememberSaveable {
-        mutableStateOf(BooleanSetting.BOOT_INTO_QLAUNCH.getBoolean())
+        mutableStateOf(BooleanSetting.BOOT_INTO_QLAUNCH.getBoolean() &&
+            !preferences.getBoolean("ks_native_first", true))
     }
     if (console) {
         val current = games.firstOrNull { it.path == selectedPath } ?: games.firstOrNull()
@@ -182,7 +183,7 @@ fun ModernLibraryScreen(
                         android.app.AlertDialog.Builder(context)
                             .setTitle(R.string.ks_boot_choice)
                             .setSingleChoiceItems(arrayOf("KSWITCH Home", context.getString(R.string.ks_native_first)),
-                                if (preferences.getBoolean("ks_native_first", false)) 1 else 0
+                                if (preferences.getBoolean("ks_native_first", true)) 1 else 0
                             ) { dialog, which ->
                                 preferences.edit().putBoolean("ks_native_first", which == 1).apply()
                                 dialog.dismiss()
@@ -323,6 +324,9 @@ fun ModernLibraryScreen(
                         viewMode = view
                         preferences.edit().putInt(LibraryView.PREF, view.id).apply()
                     }
+                } + SheetItem("KSWITCH Home") {
+                    showViews = false
+                    console = true
                 },
                 onDismiss = { showViews = false }
             )

@@ -933,9 +933,10 @@
     <string name="licenses">Licenças</string>
     <string name="license_fidelityfx_fsr_description">Upscaling de alta qualidade da AMD</string>
         <string name="kswitch_whats_new_title">KSWITCH — Novidades desta versão</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.6.0\n\nO modo console agora abre o KSWITCH Home na interface moderna. Escolha um jogo ou use QLaunch para testar o menu do firmware. Em Inicialização, escolha qual abrir primeiro na próxima inicialização completa.</string>
+    <string name="ks_home_recovery">QLaunch indisponível ou interrompido. Biblioteca aberta por segurança.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.6.1\n\nO modo console prioriza o QLaunch. Ao sair ou se a inicialização falhar, você volta à biblioteca. KSWITCH Home continua em Visualização.</string>
     <string name="ks_boot_choice">Inicialização</string>
-    <string name="ks_native_first">Tentar QLaunch antes do KSWITCH Home</string>
+    <string name="ks_native_first">QLaunch com retorno à biblioteca</string>
     <string name="ks_boot_missing">O emulador não detectou o firmware ou as chaves para abrir o QLaunch.</string>
     <string name="ks_elite_fsr">K-Performance Elite 2.0 FSR</string>
     <string name="ks_elite_fsr_description">Resolução 1×, GPU em Rápido e FidelityFX FSR com nitidez em 0%. Mantém o driver selecionado.</string>

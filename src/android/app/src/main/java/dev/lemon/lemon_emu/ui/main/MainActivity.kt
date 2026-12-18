@@ -99,6 +99,8 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
         ThemeHelper.ThemeChangeListener(this)
         ThemeHelper.setTheme(this)
         super.onCreate(savedInstanceState)
+        awaitingConsoleReturn = savedInstanceState?.getBoolean("ks_wait_console") == true
+        leftForConsole = awaitingConsoleReturn
         NativeLibrary.initMultiplayer()
 
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -180,37 +182,53 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
         val firstTimeSetup = PreferenceManager.getDefaultSharedPreferences(applicationContext)
                 .getBoolean(Settings.PREF_FIRST_APP_LAUNCH, true)
 
-        if (!firstTimeSetup && savedInstanceState == null) {
-            showKswitchWhatsNew()
-        }
+
         setUpBundledDriver()
         setInsets()
         applyFullscreenPreference()
 
         if (!firstTimeSetup && savedInstanceState == null) {
-            bootIntoQLaunchIfWanted(navHostFragment.navController)
+            binding.root.post {
+                if (!isFinishing && !isDestroyed && !supportFragmentManager.isStateSaved &&
+                    lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+                    !bootIntoQLaunchIfWanted(navHostFragment.navController)
+                ) showKswitchWhatsNew()
+            }
         }
     }
 
-    // "Start in QLaunch": opening the app from the launcher boots the console's home menu right
-    // away. Once per process, so leaving QLaunch lands in the library instead of starting it again,
-    // and not for an app opened any other way (a game shortcut, a file to install).
-    private fun bootIntoQLaunchIfWanted(navController: NavController) {
-        val fromLauncher = intent?.action == Intent.ACTION_MAIN &&
-            intent?.hasCategory(Intent.CATEGORY_LAUNCHER) == true
-        if (bootedIntoQLaunch || !fromLauncher || !BooleanSetting.BOOT_INTO_QLAUNCH.getBoolean()) {
-            return
+    // Only a fresh launcher entry can start the firmware. Never launch from onResume.
+    private var awaitingConsoleReturn = false
+    private var leftForConsole = false
+
+    private fun bootIntoQLaunchIfWanted(navController: NavController): Boolean {
+        if (intent?.action != Intent.ACTION_MAIN ||
+            intent?.hasCategory(Intent.CATEGORY_LAUNCHER) != true
+        ) return false
+        val prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+        fun fallback(): Boolean {
+            awaitingConsoleReturn = false
+            prefs.edit().remove("ks_console_pending").apply()
+            android.widget.Toast.makeText(this, R.string.ks_home_recovery, android.widget.Toast.LENGTH_LONG).show()
+            return false
         }
-        bootedIntoQLaunch = true
+        if (prefs.getBoolean("ks_console_pending", false)) return fallback()
+        if (!BooleanSetting.BOOT_INTO_QLAUNCH.getBoolean()) return false
         if (dev.lemon.lemon_emu.ui.modern.UiMode.isModern(this) &&
-            !PreferenceManager.getDefaultSharedPreferences(applicationContext)
-                .getBoolean("ks_native_first", false)
-        ) return
-        if (!NativeLibrary.isFirmwareAvailable() || !NativeLibrary.areKeysPresent()) {
-            return
+            !prefs.getBoolean("ks_native_first", true)
+        ) return false
+        // Persist before touching native code so a process crash cannot cause a boot loop.
+        if (!prefs.edit().putBoolean("ks_console_pending", true).commit()) return fallback()
+        return try {
+            if (!NativeLibrary.isFirmwareAvailable() || !NativeLibrary.areKeysPresent()) return fallback()
+            val game = GameLaunchUtils.qlaunchGame() ?: return fallback()
+            awaitingConsoleReturn = true
+            navController.navigate(HomeNavigationDirections.actionGlobalEmulationActivity(game))
+            true
+        } catch (error: Exception) {
+            android.util.Log.e("KSWITCH", "QLaunch startup failed", error)
+            fallback()
         }
-        val qlaunchGame = GameLaunchUtils.qlaunchGame() ?: return
-        navController.navigate(HomeNavigationDirections.actionGlobalEmulationActivity(qlaunchGame))
     }
 
     // Off the main thread: copies the bundled driver zip and, the first time on a supported GPU,
@@ -401,6 +419,7 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
         }.start()
     }
     override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("ks_wait_console", awaitingConsoleReturn)
         super.onSaveInstanceState(outState)
         outState.putBoolean(CHECKED_DECRYPTION, checkedDecryption)
     }
@@ -458,6 +477,12 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
     override fun onResume() {
         ThemeHelper.setCorrectTheme(this)
         super.onResume()
+        if (awaitingConsoleReturn && leftForConsole) {
+            awaitingConsoleReturn = false
+            PreferenceManager.getDefaultSharedPreferences(applicationContext)
+                .edit().remove("ks_console_pending").apply()
+            showKswitchWhatsNew()
+        }
         applyFullscreenPreference()
         resumedInstance = this
         showPendingUpdate()
@@ -465,6 +490,7 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
     }
 
     override fun onPause() {
+        if (awaitingConsoleReturn) leftForConsole = true
         super.onPause()
         if (resumedInstance === this) {
             resumedInstance = null
@@ -649,8 +675,5 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
             )
         }
 
-    companion object {
-        /** Set once the app has booted into QLaunch in this process (see bootIntoQLaunchIfWanted). */
-        private var bootedIntoQLaunch = false
-    }
+
 }
