@@ -2442,7 +2442,8 @@ along with this program. If not, see https://www.gnu.org/licenses/gpl-3.0.html
     <string name="external_allow">Allow</string>
     <string name="external_another_app">Another app</string>
     <string name="kswitch_whats_new_title">KSWITCH — What is new</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.3.0\n\nOptional profile in Settings → Mode → K-Performance Elite.\n\nTest graphics stability with the same driver. Shader compilation may cause pauses. Record custom values before replacing five graphics settings.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.4.0\n\nBrazilian Portuguese updates across settings and dialogs. The FPS overlay now shows the average of up to 12 recent game FPS readings alongside the current value. Graphics settings are unchanged.</string>
+    <string name="ks_fps_average">Avg %1$.1f</string>
     <string name="ks_elite">K-Performance Elite</string>
     <string name="ks_elite_description">Experimental Snapdragon 8 Elite profile. 0.75× resolution, bilinear filtering, no anti-aliasing, high GPU accuracy and synchronous shaders.</string>
     <string name="kswitch_whats_new_continue">Continue</string>

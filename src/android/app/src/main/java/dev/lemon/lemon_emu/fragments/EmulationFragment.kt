@@ -2528,6 +2528,8 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
             val FRAMETIME = 2
             //val SPEED = 3
             val sb = StringBuilder()
+            val recentFps = java.util.ArrayDeque<Double>(12)
+            var lastSampleMs = 0L
             perfStatsUpdater = {
                 if (emulationViewModel.emulationStarted.value &&
                     !emulationViewModel.isEmulationStopping.value
@@ -2557,6 +2559,18 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
                             fpsText += String.format(" (%s: %.1f)", engine, presentedFps)
                         }
                         sb.append(fpsText)
+                        val sampleMs = android.os.SystemClock.elapsedRealtime()
+                        if (sampleMs - lastSampleMs > 2000L || !isResumed) recentFps.clear()
+                        lastSampleMs = sampleMs
+                        if (isResumed && actualFps.isFinite() && actualFps > 0.0) {
+                            if (recentFps.size == 12) recentFps.removeFirst()
+                            recentFps.addLast(actualFps.toDouble())
+                            if (recentFps.size >= 2) {
+                                sb.append(" · ").append(getString(R.string.ks_fps_average, recentFps.average()))
+                            }
+                        } else {
+                            recentFps.clear()
+                        }
                     }
 
                     if (BooleanSetting.SHOW_FRAMETIME.getBoolean(needsGlobal)) {

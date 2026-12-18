@@ -31,7 +31,7 @@
     <!-- Stats Overlay settings -->
     <string name="process_ram">Memória do processo: %1$d MB</string>
     <string name="shaders_prefix">Compilando</string>
-    <string name="shaders_suffix">Shader(s)</string>
+    <string name="shaders_suffix">shaders</string>
     <string name="charging">(Carregando)</string>
 
     <string name="system_info_label">Sistema:</string>
@@ -98,7 +98,7 @@
     <string name="always">Sempre</string>
 
     <!-- Multiplayer -->
-    <string name="multiplayer">Multiplayer</string>
+    <string name="multiplayer">Multijogador</string>
     <string name="multiplayer_description">Crie sua própria sala de jogo ou entre em uma existente para jogar com outras pessoas.</string>
     <string name="multiplayer_create_room">Criar</string>
     <string name="multiplayer_join_room">Entrar</string>
@@ -141,9 +141,9 @@
     <string name="multiplayer_creating">Criando...</string>
     <string name="multiplayer_room_name">Nome da Sala</string>
     <string name="multiplayer_max_players_value">Máx. jogadores: %d</string>
-    <string name="multiplayer_chat">Chat</string>
+    <string name="multiplayer_chat">Conversa multijogador</string>
     <string name="multiplayer_more_options">Mais Opções</string>
-    <string name="chat">Chat</string>
+    <string name="chat">Conversa</string>
     <string name="clear">Limpar</string>
     <string name="type_message">Digite uma mensagem…</string>
     <string name="send_message">Enviar mensagem</string>
@@ -416,7 +416,7 @@
     <string name="generate">Gerar</string>
 
     <!-- Network settings strings -->
-    <string name="web_token">Web Token</string>
+    <string name="web_token">Token de acesso web</string>
     <string name="web_token_description">Web Token usado para criar Salas Públicas. É uma sequência de 48 caracteres contendo apenas letras minúsculas de a-z.</string>
     <string name="web_username">Nome de usuário web</string>
     <string name="web_username_description">Nome de usuário a ser exibido nas Salas Públicas. Deve ter entre 4 e 20 caracteres, contendo apenas letras, números, traços, pontos, sublinhados e espaços.</string>
@@ -446,21 +446,21 @@
     <string name="use_disk_shader_cache_description">Reduz engasgos ao armazenar e carregar localmente os shaders.</string>
     <string name="renderer_force_max_clock">Forçar velocidade máxima (somente Adreno)</string>
     <string name="renderer_force_max_clock_description">Força a GPU a rodar na velocidade máxima (restrições térmicas serão aplicadas)</string>
-    <string name="hacks">Hacks</string>
+    <string name="hacks">Ajustes experimentais</string>
 
     <string name="skip_cpu_inner_invalidation">Ignorar Invalidação Interna da CPU</string>
     <string name="skip_cpu_inner_invalidation_description">Ignora certas invalidações de cache do lado da CPU durante atualizações de memória, reduzindo o uso da CPU e melhorando seu desempenho. Isso pode causar falhas ou travamentos em alguns jogos.</string>
     <string name="renderer_asynchronous_shaders">Usar shaders assíncronos </string>
     <string name="renderer_asynchronous_shaders_description">Compila shaders de forma assíncrona. Isso pode reduzir engasgos, mas também pode introduzir falhas gráficas.</string>
-    <string name="dyna_state">Extended Dynamic State</string>
+    <string name="dyna_state">Estado dinâmico estendido</string>
     <string name="disabled">Desativado</string>
-    <string name="vertex_input_dynamic_state">Vertex Input Dynamic State</string>
+    <string name="vertex_input_dynamic_state">Estado dinâmico da entrada de vértices</string>
     <string name="display">Tela</string>
 
     <string name="renderer_screen_layout">Orientação</string>
     <string name="renderer_aspect_ratio">Proporção de tela</string>
     <string name="vertical_alignment">Alinhamento vertical</string>
-    <string name="picture_in_picture">Picture in Picture</string>
+    <string name="picture_in_picture">Janela flutuante</string>
     <string name="picture_in_picture_description">Minimiza a janela quando colocada em segundo plano</string>
 
     <string name="warning_resolution">Escalonamento de resolução para 2x ou superior pode causar problemas e resultar em lentidão significativa do dispositivo.</string>
@@ -492,7 +492,7 @@
     <string name="button_minus">Menos</string>
     <string name="button_home">Botão Home</string>
     <string name="button_capture">Capturar</string>
-    <string name="start_pause">Start/Pause</string>
+    <string name="start_pause">Iniciar/Pausar</string>
     <string name="dpad">Direcional</string>
     <string name="up">Cima</string>
     <string name="down">Baixo</string>
@@ -648,7 +648,7 @@
     <string name="developer">Desenvolvedor</string>
     <string name="version">Versão</string>
     <string name="copy_details">Copiar detalhes</string>
-    <string name="add_ons">Add-ons</string>
+    <string name="add_ons">Conteúdo adicional</string>
     <string name="add_ons_description">Gerencie mods, atualizações e DLC</string>
     <string name="playtime">Tempo de jogo:</string>
     <string name="reset_playtime">Limpar Tempo de Jogo</string>
@@ -933,7 +933,8 @@
     <string name="licenses">Licenças</string>
     <string name="license_fidelityfx_fsr_description">Upscaling de alta qualidade da AMD</string>
         <string name="kswitch_whats_new_title">KSWITCH — Novidades desta versão</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.3.0\n\nNovo perfil opcional em Configurações → Modo → K-Performance Elite.\n\nTeste a estabilidade gráfica com o mesmo driver. Pode haver pausas ao compilar shaders. O perfil substitui cinco ajustes gráficos. Anote valores personalizados antes de aplicar.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.4.0\n\nRevisão de menus, gráficos avançados, controles e avisos em português. O contador mostra os FPS atuais e a média de até 12 leituras recentes do jogo. Seus ajustes gráficos continuam iguais.</string>
+    <string name="ks_fps_average">Média %1$.1f</string>
     <string name="ks_elite">K-Performance Elite</string>
     <string name="ks_elite_description">Experimental para Snapdragon 8 Elite. Resolução 0,75×, filtro bilinear, sem antisserrilhamento, precisão alta da GPU e shaders síncronos.</string>
     <string name="kswitch_whats_new_continue">Continuar</string>
