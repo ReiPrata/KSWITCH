@@ -2554,7 +2554,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
                             ) {
                                 "LSFG"
                             } else {
-                                "Lemon FG"
+                                getString(R.string.frame_gen_engine_lemon)
                             }
                             fpsText += String.format(" (%s: %.1f)", engine, presentedFps)
                         }

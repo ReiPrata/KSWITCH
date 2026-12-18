@@ -933,7 +933,7 @@
     <string name="licenses">Licenças</string>
     <string name="license_fidelityfx_fsr_description">Upscaling de alta qualidade da AMD</string>
         <string name="kswitch_whats_new_title">KSWITCH — Novidades desta versão</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.5.0\n\nNovo perfil opcional em Configurações → Modo → Elite 2.0 FSR. Usa resolução 1×, GPU em Rápido e FSR com nitidez zero. Mantém seu driver e os demais ajustes. O perfil Elite anterior continua disponível.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.5.1\n\nO motor integrado aparece como KSWITCH FG nos menus e no contador de FPS. Textos mais curtos na tela de geração de quadros. Seus ajustes foram mantidos.</string>
     <string name="ks_elite_fsr">K-Performance Elite 2.0 FSR</string>
     <string name="ks_elite_fsr_description">Resolução 1×, GPU em Rápido e FidelityFX FSR com nitidez em 0%. Mantém o driver selecionado.</string>
     <string name="ks_fps_average">Média %1$.1f</string>
