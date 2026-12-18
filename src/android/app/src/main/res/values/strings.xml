@@ -1553,8 +1553,8 @@
     <string name="enable_folder_button_description">Show the button to add game folders</string>
     <string name="enable_qlaunch_button">QLaunch</string>
     <string name="enable_qlaunch_button_description">Show the button to launch QLaunch</string>
-    <string name="boot_into_qlaunch">Start in QLaunch</string>
-    <string name="boot_into_qlaunch_description">Opening KSWITCH from the launcher starts QLaunch, the console\'s home menu. Needs the firmware.</string>
+    <string name="boot_into_qlaunch">Start in console mode</string>
+    <string name="boot_into_qlaunch_description">Modern mode opens KSWITCH Home with your games. Classic mode attempts firmware QLaunch.</string>
 
     <!-- App Language -->
     <string name="app_language">App Language</string>
@@ -2442,7 +2442,10 @@ along with this program. If not, see https://www.gnu.org/licenses/gpl-3.0.html
     <string name="external_allow">Allow</string>
     <string name="external_another_app">Another app</string>
     <string name="kswitch_whats_new_title">KSWITCH — What is new</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.5.1\n\nThe built-in engine now appears as KSWITCH FG in menus and the FPS overlay. Shorter frame generation labels. Settings are unchanged.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.6.0\n\nConsole mode now opens KSWITCH Home in the modern interface. Select a game or try firmware QLaunch. Choose which opens first on the next cold start under Startup.</string>
+    <string name="ks_boot_choice">Startup</string>
+    <string name="ks_native_first">Try QLaunch before KSWITCH Home</string>
+    <string name="ks_boot_missing">Firmware or keys were not detected for QLaunch.</string>
     <string name="ks_elite_fsr">K-Performance Elite 2.0 FSR</string>
     <string name="ks_elite_fsr_description">1× resolution, Fast GPU and FidelityFX FSR at 0% sharpening. Keeps the selected driver.</string>
     <string name="ks_fps_average">Avg %1$.1f</string>

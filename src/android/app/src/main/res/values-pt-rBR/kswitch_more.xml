@@ -394,8 +394,8 @@
     <string name="enable_folder_button">Pasta</string>
     <string name="enable_folder_button_description">Mostrar botão para adicionar pastas de jogos</string>
     <string name="enable_qlaunch_button_description">Mostrar botão para iniciar o QLaunch</string>
-    <string name="boot_into_qlaunch">Iniciar no QLaunch</string>
-    <string name="boot_into_qlaunch_description">Ao abrir o KSWITCH pelo ícone, inicia o menu principal do console. Exige firmware.</string>
+    <string name="boot_into_qlaunch">Iniciar no menu do console</string>
+    <string name="boot_into_qlaunch_description">Na interface moderna, abre o KSWITCH Home com seus jogos. Na clássica, tenta abrir o QLaunch do firmware.</string>
     <string name="green">Verde</string>
     <string name="settings_graphics_fixes">Correções por jogo</string>
     <string name="settings_image_enhancements">Melhorias de imagem</string>

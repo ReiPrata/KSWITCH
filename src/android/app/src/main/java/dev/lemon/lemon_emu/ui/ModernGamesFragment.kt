@@ -231,6 +231,10 @@ class ModernGamesFragment : Fragment() {
 
     private fun launchQLaunch() {
         try {
+            if (!NativeLibrary.isFirmwareAvailable() || !NativeLibrary.areKeysPresent()) {
+                Toast.makeText(requireContext(), R.string.ks_boot_missing, Toast.LENGTH_LONG).show()
+                return
+            }
             val qlaunchGame = GameLaunchUtils.qlaunchGame()
             if (qlaunchGame == null) {
                 Toast.makeText(requireContext(), R.string.applets_error_applet, Toast.LENGTH_SHORT).show()

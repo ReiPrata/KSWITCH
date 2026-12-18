@@ -202,6 +202,10 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
             return
         }
         bootedIntoQLaunch = true
+        if (dev.lemon.lemon_emu.ui.modern.UiMode.isModern(this) &&
+            !PreferenceManager.getDefaultSharedPreferences(applicationContext)
+                .getBoolean("ks_native_first", false)
+        ) return
         if (!NativeLibrary.isFirmwareAvailable() || !NativeLibrary.areKeysPresent()) {
             return
         }

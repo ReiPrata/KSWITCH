@@ -10,6 +10,9 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import dev.lemon.lemon_emu.features.settings.model.BooleanSetting
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -125,6 +128,71 @@ fun ModernLibraryScreen(
     }
     val selected = visible.firstOrNull { it.path == selectedPath } ?: visible.firstOrNull()
 
+    var console by rememberSaveable {
+        mutableStateOf(BooleanSetting.BOOT_INTO_QLAUNCH.getBoolean())
+    }
+    if (console) {
+        val current = games.firstOrNull { it.path == selectedPath } ?: games.firstOrNull()
+        val row = rememberLazyListState()
+        LaunchedEffect(current?.path) {
+            val index = games.indexOfFirst { it.path == current?.path }
+            if (index >= 0) row.animateScrollToItem(index)
+        }
+        Column(
+            Modifier.fillMaxSize().background(
+                Brush.verticalGradient(listOf(LemonColors.SurfaceRaised, LemonColors.Background))
+            ).windowInsetsPadding(WindowInsets.systemBars)
+                .verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(R.drawable.ic_kswitch), null, Modifier.size(44.dp))
+                BasicText("KSWITCH", style = LemonType.Heading, modifier = Modifier.weight(1f))
+                LemonIconButton(R.drawable.ic_view_grid, stringResource(R.string.lemon_library)) { console = false }
+                LemonIconButton(R.drawable.ic_settings, stringResource(R.string.preferences_settings)) { actions.onSettings() }
+            }
+            if (current != null) {
+                val tileSize = if (landscape) 142.dp else 186.dp
+                LazyRow(state = row, horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    contentPadding = PaddingValues(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    itemsIndexed(games, key = { _, game -> game.path }) { _, game ->
+                        val active = current.path == game.path
+                        GameTile(game = game, size = tileSize, selected = active, dimmed = !active,
+                            modifier = Modifier.onFocusChanged { if (it.hasFocus) selectedPath = game.path },
+                            onLongClick = { actions.onDetails(game) },
+                            onClick = { if (active) actions.onLaunch(game) else selectedPath = game.path })
+                    }
+                }
+                BasicText(current.title, style = LemonType.Heading, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    LemonButton(text = stringResource(R.string.play), primary = true,
+                        height = 46.dp, modifier = Modifier.weight(1f)) { actions.onLaunch(current) }
+                    LemonButton(text = stringResource(R.string.lemon_view_details),
+                        height = 46.dp, modifier = Modifier.weight(1f)) { actions.onDetails(current) }
+                }
+            } else {
+                BasicText(stringResource(if (loading) R.string.scan_listing else R.string.add_games), style = LemonType.Body)
+            }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                item { LemonButton(text = stringResource(R.string.lemon_library), height = 44.dp) { console = false } }
+                item { LemonButton(text = stringResource(R.string.add_games), height = 44.dp) { actions.onAddGames() } }
+                item { LemonButton(text = "QLaunch", height = 44.dp) { actions.onLaunchQLaunch() } }
+                item {
+                    LemonButton(text = stringResource(R.string.ks_boot_choice), height = 44.dp) {
+                        android.app.AlertDialog.Builder(context)
+                            .setTitle(R.string.ks_boot_choice)
+                            .setSingleChoiceItems(arrayOf("KSWITCH Home", context.getString(R.string.ks_native_first)),
+                                if (preferences.getBoolean("ks_native_first", false)) 1 else 0
+                            ) { dialog, which ->
+                                preferences.edit().putBoolean("ks_native_first", which == 1).apply()
+                                dialog.dismiss()
+                            }.setNegativeButton(android.R.string.cancel, null).show()
+                    }
+                }
+            }
+        }
+        return
+    }
     val backdrop = selected?.let { rememberGameIcon(it) }
 
     fun select(game: Game) {
