@@ -933,6 +933,17 @@
     <string name="licenses">Licenças</string>
     <string name="license_fidelityfx_fsr_description">Upscaling de alta qualidade da AMD</string>
         <string name="kswitch_whats_new_title">KSWITCH — Novidades desta versão</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.2.0\n\n• Tema ciano e violeta na interface moderna.\n• Logo KSWITCH na abertura, biblioteca e tela Sobre.\n• Melhorias de tradução e atalhos mais legíveis.\n• Indicadores de desempenho mais legíveis e identificação da versão.\n\nNúcleo de emulação e assinatura permanente preservados. Testes de drivers e desempenho continuam.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.3.0\n\nNovo perfil opcional em Configurações → Modo → K-Performance Elite.\n\nTeste a estabilidade gráfica com o mesmo driver. Pode haver pausas ao compilar shaders. O perfil substitui cinco ajustes gráficos. Anote valores personalizados antes de aplicar.</string>
+    <string name="ks_elite">K-Performance Elite</string>
+    <string name="ks_elite_description">Experimental para Snapdragon 8 Elite. Resolução 0,75×, filtro bilinear, sem antisserrilhamento, precisão alta da GPU e shaders síncronos.</string>
     <string name="kswitch_whats_new_continue">Continuar</string>
+    <string name="preset_speed">Velocidade</string>
+    <string name="preset_normal">Normal</string>
+    <string name="preset_quality">Qualidade</string>
+    <string name="preset_speed_description">Ajustes leves para reduzir a carga gráfica</string>
+    <string name="preset_normal_description">Configurações padrão</string>
+    <string name="preset_quality_description">Imagem mais nítida para aparelhos potentes</string>
+    <string name="preset_custom">Personalizado</string>
+    <string name="preset_applied">Modo %1$s aplicado</string>
+    <string name="preset_applied_per_game">Modo %1$s aplicado a este jogo</string>
 </resources>

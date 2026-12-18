@@ -970,7 +970,7 @@
     <string name="install_recommended_driver">Install recommended driver</string>
     <string name="no_recommended_driver_available">No recommended driver found for this GPU yet</string>
     <string name="performance_preset">Mode</string>
-    <string name="performance_preset_description">Speed, Normal or Quality: the whole emulator set up in one tap</string>
+    <string name="performance_preset_description">Choose Speed, Normal, Quality or K-Performance Elite</string>
     <string name="adaptive_performance">Adaptive performance</string>
     <string name="adaptive_performance_description">Automatically lowers graphics settings if the device overheats or can\'t keep up, and notifies you when it does</string>
     <string name="thermal_throttle_applied">Device is running hot - switched to Speed mode</string>
@@ -2442,6 +2442,8 @@ along with this program. If not, see https://www.gnu.org/licenses/gpl-3.0.html
     <string name="external_allow">Allow</string>
     <string name="external_another_app">Another app</string>
     <string name="kswitch_whats_new_title">KSWITCH — What is new</string>
-    <string name="kswitch_whats_new_body">KSWITCH 0.2.0\n\n• Cyan and violet theme throughout the modern interface.\n• KSWITCH logo on welcome, library and about screens.\n• Brazilian Portuguese improvements and clearer library shortcuts.\n• Performance overlay readability and version identification.\n\nThe emulation core and permanent APK signature are unchanged. Driver and performance tests are ongoing.</string>
+    <string name="kswitch_whats_new_body">KSWITCH 0.3.0\n\nOptional profile in Settings → Mode → K-Performance Elite.\n\nTest graphics stability with the same driver. Shader compilation may cause pauses. Record custom values before replacing five graphics settings.</string>
+    <string name="ks_elite">K-Performance Elite</string>
+    <string name="ks_elite_description">Experimental Snapdragon 8 Elite profile. 0.75× resolution, bilinear filtering, no anti-aliasing, high GPU accuracy and synchronous shaders.</string>
     <string name="kswitch_whats_new_continue">Continue</string>
 </resources>

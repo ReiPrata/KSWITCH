@@ -27,7 +27,8 @@ object PerformancePresets {
     enum class Preset(val titleRes: Int, val descriptionRes: Int) {
         SPEED(R.string.preset_speed, R.string.preset_speed_description),
         NORMAL(R.string.preset_normal, R.string.preset_normal_description),
-        QUALITY(R.string.preset_quality, R.string.preset_quality_description)
+        QUALITY(R.string.preset_quality, R.string.preset_quality_description),
+        ELITE(R.string.ks_elite, R.string.ks_elite_description)
     }
 
     /** A mode's value for one setting; null means the setting's default. */
@@ -58,6 +59,14 @@ object PerformancePresets {
             int(IntSetting.RENDERER_ANTI_ALIASING, null),
             int(IntSetting.RENDERER_ACCURACY, null),
             bool(BooleanSetting.RENDERER_ASYNCHRONOUS_SHADERS, null)
+        )
+        // Reduce pixel load while retaining high accuracy for foliage and geometry tests.
+        Preset.ELITE -> listOf(
+            int(IntSetting.RENDERER_RESOLUTION, 2),
+            int(IntSetting.RENDERER_SCALING_FILTER, 1),
+            int(IntSetting.RENDERER_ANTI_ALIASING, 0),
+            int(IntSetting.RENDERER_ACCURACY, 1),
+            bool(BooleanSetting.RENDERER_ASYNCHRONOUS_SHADERS, false)
         )
         Preset.QUALITY -> listOf(
             int(IntSetting.RENDERER_RESOLUTION, 6),
